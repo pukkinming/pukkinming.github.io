@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frank Puk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{
+  --sans:"Inter",system-ui,sans-serif;
+  --mono:"Inter",system-ui,sans-serif; /* unified: one typeface everywhere */
+  --bg:oklch(1 0 0);--surface:oklch(0.97 0 0);--head:oklch(0.205 0 0);--text:oklch(0.44 0 0);--dim:oklch(0.556 0 0);
+  --accent:oklch(0.205 0 0);--accent-fg:oklch(0.985 0 0);--border:oklch(0.922 0 0);--tint:oklch(0.97 0 0);
+}
+:root[data-theme="dark"]{
+  --bg:oklch(0.145 0 0);--surface:oklch(0.205 0 0);--head:oklch(0.985 0 0);--text:oklch(0.72 0 0);--dim:oklch(0.708 0 0);
+  --accent:oklch(0.922 0 0);--accent-fg:oklch(0.205 0 0);--border:oklch(1 0 0 / 12%);--tint:oklch(1 0 0 / 8%);
+  color-scheme:dark;
+}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;transition:background .2s}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--head);outline-offset:3px;border-radius:3px}
+.toggle{position:fixed;top:16px;right:16px;z-index:20;background:var(--bg);color:var(--head);border:1px solid var(--border);border-radius:8px;padding:8px 14px;font:600 12px var(--sans);cursor:pointer}
+.toggle:hover{background:var(--surface)}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 28px}
+.layout{display:flex;flex-direction:column}
+.left,.right{padding:72px 0 24px}
+.name{font:700 42px/1.05 var(--sans);color:var(--head);letter-spacing:-.02em}
+.role{font:500 19px/1.3 var(--sans);color:var(--head);margin-top:12px}
+.tagline{margin-top:16px;max-width:34ch}
+.nav{display:none;margin-top:44px}
+.nav a{display:flex;align-items:center;gap:14px;padding:10px 0;font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--dim)}
+.nav .bar{width:28px;height:1px;background:var(--dim);transition:width .2s ease,background .2s ease}
+.nav a:hover,.nav a.active{color:var(--head)}
+.nav a:hover .bar,.nav a.active .bar{width:56px;background:var(--head)}
+.socials{display:flex;gap:20px;margin-top:36px}
+.socials a{color:var(--dim)}
+.socials a:hover{color:var(--head)}
+.socials svg{width:22px;height:22px;fill:currentColor;display:block}
+.sec{margin-bottom:56px}
+.sec-label{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--head);margin-bottom:18px}
+.sec + .sec{border-top:1px solid var(--border);padding-top:44px}
+.sec p{max-width:62ch}
+.about p{margin:0 0 14px}
+.cards{display:flex;flex-direction:column;gap:2px}
+.card{display:grid;grid-template-columns:116px 1fr;gap:16px;padding:18px;margin:0 -18px;border-radius:10px;border:1px solid transparent;transition:background .2s,border-color .2s}
+.card:hover{background:var(--surface);border-color:var(--border)}
+.per{font:500 12px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--dim);padding-top:3px}
+.tt{font:600 17px/1.3 var(--sans);color:var(--head);display:inline-flex;align-items:center;gap:7px}
+.card:hover .tt{text-decoration:underline;text-underline-offset:3px}
+.arr{transition:transform .2s}
+.card:hover .arr{transform:translate(3px,-3px)}
+.card p{margin:8px 0 0;font-size:15px;color:var(--text)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;list-style:none;padding:0}
+.pills li{font:500 12px var(--mono);color:var(--text);background:var(--tint);border:1px solid var(--border);border-radius:999px;padding:4px 11px}
+.foot{font:400 13px var(--sans);color:var(--dim);max-width:60ch;margin-top:8px}
+.foot a{color:var(--text)} .foot a:hover{color:var(--head)}
+.detail{max-width:720px;margin:0 auto;padding:64px 0 96px}
+.back{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--head);display:inline-flex;gap:8px;align-items:center;margin-bottom:28px}
+.back:hover{text-decoration:underline}
+.detail h1{font:700 30px/1.15 var(--sans);color:var(--head);margin:0 0 8px;letter-spacing:-.01em}
+.d-meta{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin-bottom:22px}
+.d-lead{color:var(--head);font-size:19px;line-height:1.5;margin:0 0 24px;font-weight:500}
+.d-link{display:inline-flex;gap:8px;align-items:center;font:600 13px var(--mono);color:var(--head);margin:0 0 28px;text-decoration:underline;text-underline-offset:3px}
+.d-out{border-left:2px solid var(--head);padding:4px 0 4px 16px;margin:0 0 28px}
+.d-out span{display:block;font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--dim);margin-bottom:4px}
+.d-sec{margin:0 0 24px}
+.d-sec h2{font:600 13px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--head);margin:0 0 8px}
+.d-sec p{margin:0 0 10px}
+.d-sec ul{margin:0 0 10px;padding-left:20px}
+.d-sec li{margin:0 0 5px}
+.diagram{width:100%;height:auto;margin:4px 0 10px;background:var(--surface);border:1px solid var(--border);border-radius:8px}
+.diagram text{font-family:var(--mono);font-size:11px}
+.dg-box,.dg-sub,.dg-lane{fill:var(--bg);stroke:var(--dim);stroke-width:1.2}
+.dg-box.acc{stroke:var(--head);stroke-width:1.6}
+.dg-lane{fill:var(--surface)}
+.dg-t,.dg-subt{fill:var(--head)}
+.dg-s,.dg-eye{fill:var(--dim)}
+.dg-num{fill:var(--head)}
+.dg-numt{fill:var(--bg)}
+.dg-arrow{stroke:var(--dim);stroke-width:1.2;marker-end:url(#ah)}
+[hidden]{display:none!important}
+@media(min-width:1024px){
+  .layout{flex-direction:row;justify-content:space-between;gap:52px}
+  .left{position:sticky;top:0;height:100vh;width:45%;display:flex;flex-direction:column;justify-content:space-between;padding:100px 0}
+  .right{width:52%;padding:100px 0}
+  .nav{display:block}
+}
+@media(max-width:600px){.card{grid-template-columns:1fr;gap:4px}}
+.card.static{cursor:default}
+.card.static:hover{background:transparent;border-color:transparent}
+.card.static:hover .tt{color:var(--head);text-decoration:none}
+</style>
+</head>
+<body>
+<button class="toggle" id="tg">Dark mode</button>
+<div class="wrap">
+
+<div class="layout" id="home">
+  <header class="left">
+    <div>
+      <div class="name">Frank Puk</div>
+      <div class="role">AI Engineer</div>
+      <p class="tagline">I take AI systems from zero to production.</p>
+      <nav class="nav" id="nav">
+        <a href="#about"><span class="bar"></span>About</a>
+        <a href="#projects"><span class="bar"></span>Projects</a>
+        <a href="#opensource"><span class="bar"></span>Experiments</a>
+        <a href="#research"><span class="bar"></span>Research</a>
+        <a href="#education"><span class="bar"></span>Education</a>
+      </nav>
+    </div>
+    <div class="socials">
+      <a href="https://github.com/pukkinming" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.02c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 24 12.5C24 5.87 18.63.5 12 .5z"/></svg></a>
+      <a href="https://www.linkedin.com/in/frank-puk/" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+      <a href="https://www.kaggle.com/pukkinming" aria-label="Kaggle"><svg viewBox="0 0 24 24"><path d="M7 3h3.1v10.2l5.2-6.1h3.7l-5.5 6.4L19.3 21h-3.8l-4.3-6.2-1.1 1.2V21H7z"/></svg></a>
+      <a href="https://scholar.google.com/citations?user=edsMgDYAAAAJ&hl=en" aria-label="Google Scholar"><svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 7-3.82V17h2V9L12 3zM5 13.18v3.32C5 17.88 8.13 19 12 19s7-1.12 7-2.5v-3.32l-7 3.82-7-3.82z"/></svg></a>
+    </div>
+  </header>
+
+  <main class="right">
+    <section id="about" class="sec about">
+      <div class="sec-label">About</div>
+      <p>I am an AI engineer who takes systems from the first idea to production. At HERA in New Zealand I am building an AI certification system end to end, from the budget and the cloud choice through to deployment, CI/CD and security.</p>
+      <p>Before HERA I built ML demand forecasts for hotel revenue management at Sonder, and a pricing simulator in the Ampliphi product at Valsoft. At Valsoft I also proposed an end-to-end blueprint for the whole Ampliphi revenue management system, not only the simulator, from the data layer and forecasting services through a human review step to the pricing and control engines. That was a design proposal, not a system I shipped. Earlier, at Marriott, I built the Docker test environment and the historical-data import for a revenue management rebuild. I hold a Ph.D. in Industrial Engineering, my EEG research is published in IEEE Transactions on Affective Computing, and I am a Kaggle Competition Master.</p>
+    </section>
+
+    <section id="projects" class="sec">
+      <div class="sec-label">Projects</div>
+      <div class="cards" id="rows"></div>
+    </section>
+
+    <section id="opensource" class="sec">
+      <div class="sec-label">Experiments</div>
+      <div class="cards">
+        <a class="card" href="https://github.com/pukkinming/academic-rag"><div class="per">Python</div><div><div class="tt">academic-rag <svg class="arr" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M17 7H8M17 7v9"/></svg></div><p>A retrieval system for academic literature review, with explicit control over chunking, retrieval, prompts and citations.</p></div></a>
+        <a class="card" href="https://github.com/pukkinming/causal-inference-jolts-analysis"><div class="per">Notebook</div><div><div class="tt">causal-inference-jolts-analysis <svg class="arr" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M17 7H8M17 7v9"/></svg></div><p>Four causal inference methods on whether the launch of ChatGPT changed U.S. job openings.</p></div></a>
+        <a class="card" href="https://github.com/pukkinming/paper2code"><div class="per">Notebook</div><div><div class="tt">paper2code <svg class="arr" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M17 7H8M17 7v9"/></svg></div><p>Transformer, BERT and Llama implemented from the original papers.</p></div></a>
+      </div>
+    </section>
+
+    <section id="research" class="sec">
+      <div class="sec-label">Research</div>
+      <div class="cards">
+        <div class="card"><div class="per">IEEE · 2019</div><div><div class="tt">Emotion Recognition and Analysis Using ADMM-Based Sparse Group Lasso</div><p>IEEE Transactions on Affective Computing.</p></div></div>
+        <div class="card"><div class="per">BI · 2016</div><div><div class="tt">Pattern Classification and Analysis of Memory Processing in Depression Using EEG Signals</div><p>International Conference on Brain Informatics.</p></div></div>
+      </div>
+    </section>
+
+    <section id="education" class="sec">
+      <div class="sec-label">Education</div>
+      <div class="cards">
+        <div class="card"><div class="per">Ph.D.</div><div><div class="tt">Industrial Engineering</div><p>University of Texas at Arlington.</p></div></div>
+        <div class="card"><div class="per">M.S.</div><div><div class="tt">Operations Research</div><p>University of Southern California.</p></div></div>
+        <div class="card"><div class="per">M.B.A.</div><div><div class="tt">Business Administration</div><p>Quantic School of Business and Technology.</p></div></div>
+        <div class="card"><div class="per">B.S.</div><div><div class="tt">Information Engineering</div><p>Chinese University of Hong Kong.</p></div></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="detail" id="view" hidden></div>
+</div>
+
+<script>
+const P = [
+  { slug:"fcms", title:"Fabricator Certification Management System", org:"HERA", role:"AI Engineer", period:"2026 to now",
+    tags:["Python","FastAPI","PostgreSQL","React + Vite","AWS SQS","EventBridge","GuardDuty","Gotenberg"],
+    thumb:`<svg viewBox="0 0 160 100" role="img" aria-label="A checklist document and a shield"><rect class="k" x="20" y="14" width="70" height="72" rx="3"/><path class="a" d="M30 32l4 4 7-8M30 50l4 4 7-8M30 68l4 4 7-8"/><path class="l2" d="M50 33h30M50 51h30M50 69h22"/><path class="ms" d="M118 24l20 7v18c0 14-9 22-20 27-11-5-20-13-20-27V31z"/><path class="ms" d="M109 50l7 7 12-14"/></svg>`,
+    card:`A project from zero to one. An ISO audit management system and a document management system for the fabricator certification scheme. I own the budget, the choice of cloud provider, the business flow, the prototypes, the work with business units, deployment, CI/CD, cybersecurity, and the evaluation and improvement of performance.`,
+    detail:{ pending:`The detail page for this system waits for a summary from your Claude Code session at HERA. Do not bring the source code to this machine. A prompt for that session is saved at <code>hera_summary_prompt.md</code>. When the summary comes back, this page will cover the problem, the roles, the audit and document workflow, the architecture on AWS, where models are used, your contribution from zero to one, and the status.` } },
+
+  { slug:"crt", title:"Training certificate verification site", org:"C.R.T. Rescue", role:"Freelance", period:"2026 to now",
+    tags:["Astro","TypeScript","FastAPI","PostgreSQL","Alembic","Cloudflare"],
+    link:{label:"crtrescuecert.com",href:"https://www.crtrescuecert.com/"},
+    thumb:`<svg viewBox="0 0 160 100" role="img" aria-label="A certificate card with a QR code"><rect class="k" x="16" y="18" width="128" height="64" rx="4"/><g class="af"><rect x="28" y="30" width="10" height="10"/><rect x="50" y="30" width="10" height="10"/><rect x="28" y="52" width="10" height="10"/><rect x="42" y="44" width="6" height="6"/><rect x="52" y="54" width="8" height="8"/><rect x="41" y="31" width="4" height="4"/></g><path class="l2" d="M76 36h56M76 48h40"/><circle class="ms" cx="122" cy="66" r="9"/><path class="ms" d="M117 66l4 4 7-8"/></svg>`,
+    card:`Designed and built a public site where anyone can verify a training certificate by number or by QR code, with an admin area for records, signatories and PDF certificates.`,
+    result:"Live and in use at crtrescuecert.com. Built and shipped end to end as the sole engineer.",
+    detail:{ lead:"A public lookup for training certificates, with an admin area behind it, built end to end as a freelance engagement.",
+      sections:[
+        {h:"Problem",html:`<p>C.R.T. Rescue runs training courses and issues certificates to the people who pass. An employer or a site supervisor needs a fast, trustworthy way to confirm that a certificate is real and current. There was no self-service way to do that.</p>`},
+        {h:"What I did",html:`<p>I designed and built the whole system as the sole engineer, from the database to the public page. A visitor verifies a certificate by its number, or by the QR code printed on it. Staff sign in to a separate admin area to manage trainee records, the people who sign certificates, and the generated PDF certificates themselves. I also built the import of the existing records from the previous system.</p>`},
+        {h:"How it works",html:`<p>The public site is a static Astro build, so the pages are fast and carry no application logic. A FastAPI service in Python, on PostgreSQL, serves the lookups and the admin actions. Database changes go through append-only Alembic migrations, so the record history is never rewritten. The public site is cached at the Cloudflare edge, and the admin area sits behind its own sign-in.</p>`},
+        {h:"Stack",stack:["Astro","TypeScript","FastAPI","Python 3.12","PostgreSQL","Alembic","Cloudflare","Docker"]}
+      ] } },
+
+  { slug:"hera-talk", title:"AI for structural steel fabricators", org:"HERA", role:"Industry engagement", period:"2026",
+    tags:["Discrete-event simulation","Scheduling optimisation","Document AI","Talk"],
+    thumb:`<svg viewBox="0 0 160 100" role="img" aria-label="Four stations, one is the bottleneck"><path class="k" d="M16 82h128"/><rect class="lf" x="24" y="53" width="22" height="27"/><rect class="lf" x="58" y="38" width="22" height="42"/><rect class="m" x="92" y="23" width="22" height="57"/><rect class="lf" x="126" y="50" width="22" height="30"/></svg>`,
+    card:`A talk at the SCNZ AI Workshop and Fabricator Forum 2026. It ranks the bottlenecks in inspection and production planning from interviews with fabricators, then shows where simulation, optimisation and document AI can help.`,
+    detail:{ lead:"A practical talk for steel fabricators on where AI earns its place on the shop floor, and where it does not.",
+      sections:[
+        {h:"The audience and the question",html:`<p>The talk was given at the SCNZ AI Workshop and Fabricator Forum 2026. Fabricators hear a lot about AI and want to know where it is worth spending, and where today's tools already do the job.</p>`},
+        {h:"What we presented",html:`<p>We ranked the real bottlenecks from interviews with member companies, in two areas. In inspection and reporting, the top pains were late defect detection, rework cost, and the manual recording of inspection data. In production planning, they were poor bottleneck visibility, approval and design-change delays, manual scheduling, and resource allocation. For each, we named what existing platforms already handle and where the gap is.</p>`},
+        {h:"Where the methods fit",html:`<ul><li><strong>Discrete-event simulation</strong> models the shop as a flow of jobs through stations, so you can see where work queues up and test a change before you touch the real line.</li><li><strong>Mathematical optimisation</strong> finds the best achievable schedule within real rules: who is certified, what hours they work, machine capacity and deadlines.</li><li><strong>Document AI</strong> reads the paperwork you already have, so scattered reports, certificates and drawings become data you can query.</li></ul>`},
+        {h:"The message",html:`<p>Start with the bottleneck, not the technology. Get the data foundation right first. Prove it small, on your own data, before you spend.</p>`}
+      ] } },
+
+  { slug:"simulator", title:"Interactive pricing simulator", org:"Ampliphi, Valsoft", role:"AI Engineer", period:"2025 to 2026",
+    tags:["TypeScript","Next.js","Chart.js","FastAPI","PostgreSQL","Polars","AWS ECS","Microservices"],
+    thumb:`<svg viewBox="0 0 160 100" role="img" aria-label="Three scenario curves"><path class="k" d="M22 14v68h122"/><path class="a" d="M22 78C60 74 100 50 144 22"/><path class="ms" d="M22 78C60 76 100 62 144 44"/><path class="k dash" d="M22 78C60 77 100 70 144 60"/></svg>`,
+    card:`Built and shipped a simulator on both sides of the API. A revenue manager sets parameter scenarios, compares booking curves, price projections and revenue for each scenario, then adopts one strategy and publishes it.`,
+    result:`Shipped to revenue managers, who use it to compare pricing strategies and publish the one they choose.`,
+    detail:{ lead:"A decision tool that lets a revenue manager test a pricing strategy against history before committing it, built across the backend and the frontend.",
+      sections:[
+        {h:"Problem",html:`<p>Dynamic pricing moves rates automatically, but a revenue manager has to understand and trust a strategy before it goes live. There was no way to try a set of parameters, see what they would have done, and compare that against other scenarios and against what actually happened.</p>`},
+        {h:"What I did",html:`<p>I built the simulator on both sides of the API. On the backend I built the engine that replays a strategy over historical demand and records its projected occupancy and revenue. On the frontend I built the workflow a revenue manager steps through: set up parameter scenarios, compare booking curves, price projections and revenue across scenarios, then adopt one strategy and publish it. Moving the heavy data work from pandas to Polars, and caching repeated queries, made the simulation fast enough to use interactively.</p>`},
+        {h:"The flow",html:`<svg class="diagram" viewBox="0 0 680 232" role="img" aria-label="Flow: set scenarios, replay on history, compare, then adopt and publish, over a frontend, an API and a pricing core"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs><rect class="dg-box" x="12" y="40" width="150" height="66" rx="6"/><rect class="dg-box" x="178" y="40" width="150" height="66" rx="6"/><rect class="dg-box" x="344" y="40" width="150" height="66" rx="6"/><rect class="dg-box acc" x="510" y="40" width="150" height="66" rx="6"/><line class="dg-arrow" x1="162" y1="73" x2="177" y2="73"/><line class="dg-arrow" x1="328" y1="73" x2="343" y2="73"/><line class="dg-arrow" x1="494" y1="73" x2="509" y2="73"/><circle class="dg-num" cx="30" cy="40" r="11"/><text class="dg-numt" x="30" y="44" text-anchor="middle">1</text><circle class="dg-num" cx="196" cy="40" r="11"/><text class="dg-numt" x="196" y="44" text-anchor="middle">2</text><circle class="dg-num" cx="362" cy="40" r="11"/><text class="dg-numt" x="362" y="44" text-anchor="middle">3</text><circle class="dg-num" cx="528" cy="40" r="11"/><text class="dg-numt" x="528" y="44" text-anchor="middle">4</text><text class="dg-t" x="26" y="74">Set scenarios</text><text class="dg-s" x="26" y="92">parameters per date</text><text class="dg-t" x="192" y="74">Replay on history</text><text class="dg-s" x="192" y="92">same pricing logic</text><text class="dg-t" x="358" y="74">Compare</text><text class="dg-s" x="358" y="92">curves · price · revenue</text><text class="dg-t" x="524" y="74">Adopt &amp; publish</text><text class="dg-s" x="524" y="92">push the strategy</text><rect class="dg-lane" x="12" y="150" width="648" height="74" rx="8"/><text class="dg-eye" x="28" y="171">UNDER THE HOOD</text><rect class="dg-sub" x="28" y="182" width="188" height="30" rx="5"/><text class="dg-subt" x="122" y="201" text-anchor="middle">Frontend · Next.js, Chart.js</text><rect class="dg-sub" x="248" y="182" width="120" height="30" rx="5"/><text class="dg-subt" x="308" y="201" text-anchor="middle">API · FastAPI</text><rect class="dg-sub" x="400" y="182" width="236" height="30" rx="5"/><text class="dg-subt" x="518" y="201" text-anchor="middle">Pricing core · PostgreSQL</text><line class="dg-arrow" x1="216" y1="197" x2="247" y2="197"/><line class="dg-arrow" x1="368" y1="197" x2="399" y2="197"/></svg>`},
+        {h:"How it works",html:`<p>The frontend is a Next.js and TypeScript application that draws the booking curves, price projections and revenue comparisons with Chart.js. It calls a FastAPI service on PostgreSQL. The simulation runs on the same pricing logic the live system uses, over historical demand, so a scenario behaves like the real pricer rather than an approximation of it.</p>`},
+        {h:"Stack",stack:["TypeScript","Next.js","Chart.js","FastAPI","Python","PostgreSQL","Polars","AWS ECS","Alembic"]}
+      ] } },
+
+  { slug:"chatbot", title:"Customer service chatbot", org:"Sonder", role:"Data Scientist", period:"2022 to 2025",
+    tags:["LangGraph","LangChain","FastAPI","PostgreSQL","OpenTelemetry"],
+    thumb:`<svg viewBox="0 0 160 100" role="img" aria-label="A supervisor node and two assistant nodes"><path class="k" d="M74 32L50 63M86 32l24 31"/><path class="k dash" d="M56 72h48"/><circle class="m" cx="80" cy="24" r="10"/><circle class="af" cx="44" cy="72" r="10"/><circle class="af" cx="116" cy="72" r="10"/></svg>`,
+    card:`Prototyped and deployed a chatbot that answers guests and automates service requests. A supervisor graph routes each conversation between a primary assistant and a request assistant, keeps the conversation state in PostgreSQL, and exposes the agents through an API.`,
+    result:"Prototyped and deployed to answer guest messages in production.",
+    detail:{ lead:"An LLM assistant for guest messages, built as a stateful graph of specialised assistants behind an API.",
+      sections:[
+        {h:"Problem",html:`<p>Guests send messages at all hours with questions and service requests. Answering every one by hand is slow and does not scale. The goal was an assistant that answers the common cases well and hands the rest on cleanly.</p>`},
+        {h:"What I did",html:`<p>My coworker and I prototyped and deployed the service. A supervisor decides, turn by turn, whether a conversation should sit with the primary assistant or move to a request assistant that handles service requests, and when to hand back. The conversation state is saved so a chat survives across turns and restarts.</p>`},
+        {h:"How it works",html:`<p>The flow is a LangGraph state graph with named nodes for each assistant and the tools they call. LangChain provides the model and tool layer. The graph's checkpoints are stored in PostgreSQL, so each conversation keeps its history and context. FastAPI exposes the agents as a REST service for other systems, and OpenTelemetry carries the traces for monitoring.</p>`},
+        {h:"Stack",stack:["LangGraph","LangChain","FastAPI","PostgreSQL","OpenTelemetry","Python 3.11"]}
+      ] } },
+
+  { slug:"demand", title:"Hotel demand forecasting system", org:"Sonder", role:"Data Scientist", period:"2022 to 2025",
+    tags:["Python","TensorFlow / Keras","XGBoost","MLflow","Databricks PySpark"],
+    thumb:`<svg viewBox="0 0 160 100" role="img" aria-label="A history line and a forecast with a band"><path class="l2" d="M88 14v72"/><path class="m" opacity=".2" d="M88 48l14-18 14 8 14-14 12 4v24l-12-6-14 14-14-6-14 12z"/><path class="a" d="M18 60l12-8 12 10 12-18 12 12 12-14 10 6"/><path class="ms dash" d="M88 48l14-10 14 8 14-12 12 6"/></svg>`,
+    card:`Designed, put into production and owned the demand forecast that fed pricing. The system covered data preparation, model training, booking curves, daily prediction and a check for stale models. It contributed to more than 1% revenue growth.`,
+    result:"Ran in production as the forecast behind pricing. More than 1% revenue growth.",
+    detail:{ lead:"The demand forecast that pricing depends on, owned end to end from data to daily prediction.",
+      sections:[
+        {h:"Problem",html:`<p>Pricing a room well needs a view of how many rooms will sell, and when. That demand forecast has to run every day, across the whole portfolio, and be trusted by the pricing that reads it.</p>`},
+        {h:"What I did",html:`<p>I designed the system, put it into production, and owned it. It runs as a pipeline: prepare the data, train the models, build booking curves, and produce the daily forecast. A staleness check flags a model that has drifted so it can be retrained. Experiments are tracked, so a change can be compared against what ran before. The work contributed more than 1 percent revenue growth.</p>`},
+        {h:"How it works",html:`<p>The models combine neural networks in TensorFlow and Keras with gradient-boosted trees in XGBoost. Training runs on Databricks with PySpark for the heavy data preparation, and MLflow records each run and its parameters. The daily job and its training counterpart are scheduled, with per-city runs driven by configuration.</p>`},
+        {h:"Stack",stack:["Python","TensorFlow","Keras","XGBoost","MLflow","Databricks PySpark","Airflow"]}
+      ] } },
+
+  { slug:"mmm", title:"Media mix model for performance marketing", org:"Sonder", role:"Data Scientist", period:"2022 to 2025",
+    tags:["PyMC-Marketing","Snowflake","Python"],
+    thumb:`<svg viewBox="0 0 160 100" role="img" aria-label="Stacked bars of channel contribution"><path class="k" d="M16 82h128"/><g class="af"><rect x="24" y="52" width="16" height="30"/><rect x="50" y="44" width="16" height="38"/><rect x="76" y="56" width="16" height="26"/><rect x="102" y="38" width="16" height="44"/><rect x="128" y="48" width="16" height="34"/></g><g class="m"><rect x="24" y="38" width="16" height="14"/><rect x="50" y="34" width="16" height="10"/><rect x="76" y="36" width="16" height="20"/><rect x="102" y="26" width="16" height="12"/><rect x="128" y="30" width="16" height="18"/></g></svg>`,
+    card:`Built a Bayesian media mix model over search and online travel agency channels to estimate the return of each channel and to guide the budget for each building.`,
+    detail:{ lead:"A Bayesian model that separates what each marketing channel actually contributes to revenue, so budget can follow the return.",
+      sections:[
+        {h:"Problem",html:`<p>Marketing spend is spread across search engines and online travel agencies. The question is how much of the revenue each channel really drives, so the budget for each building can go where it earns the most.</p>`},
+        {h:"What I did",html:`<p>I built a media mix model that attributes revenue across the channels and estimates the return of each. The model went through many iterations as I added data sources and moved from a portfolio view down to a building-level view.</p>`},
+        {h:"How it works",html:`<p>The model is Bayesian, built with PyMC-Marketing, which captures the diminishing return of extra spend on a channel and the delayed effect of advertising. The channel and revenue data is pulled from Snowflake.</p>`},
+        {h:"Stack",stack:["PyMC-Marketing","PyMC","Snowflake","Python","pandas"]}
+      ] } },
+
+  { slug:"elasticity", title:"Price elasticity model", org:"Sonder", role:"Data Scientist", period:"2022 to 2025",
+    tags:["statsmodels","scikit-learn","Bootstrap","Snowflake"],
+    thumb:`<svg viewBox="0 0 160 100" role="img" aria-label="A demand curve that falls as price rises"><path class="k" d="M22 14v68h122"/><path class="l2 dash" d="M22 56h38v26"/><path class="a" d="M30 22C50 60 90 74 140 78"/><circle class="m" cx="60" cy="56" r="5"/></svg>`,
+    card:`Built the model that estimates how demand responds to price for each city and season. The pipeline removes outliers, estimates elasticities from bootstrap samples, then smooths them before pricing uses them.`,
+    detail:{ lead:"An estimate of how sensitive demand is to price, by city and season, so pricing can trade rate against occupancy with evidence.",
+      sections:[
+        {h:"Problem",html:`<p>To set a price well you need to know how much demand will change if you move the rate. That price sensitivity, the elasticity, is different in each city and each season, and it has to be estimated from noisy booking data.</p>`},
+        {h:"What I did",html:`<p>I built the model and its pipeline. It pulls the data, removes outliers, groups bookings into buckets, and estimates an elasticity for each city with bootstrap resampling so the estimate carries a sense of its own uncertainty. A smoothing step then settles the estimates across neighbouring conditions before pricing consumes them. Seasonal variants of the elasticity are produced as well.</p>`},
+        {h:"How it works",html:`<p>The estimation uses statsmodels and scikit-learn, with bootstrap resampling for the confidence of each estimate and a distance-based smoothing pass over the results. The data comes from Snowflake, and the runs are configured per city.</p>`},
+        {h:"Why the buckets matter",html:`<p>One elasticity for a whole portfolio hides the differences that pricing depends on. Guests respond to price differently by season, by property type, by room type and by city. Holding an elasticity value per bucket lets the pricing engine trade rate against occupancy with the right number for each case, not an average. The same bucketed values feed analytics, so a revenue manager can see where demand is price-sensitive and where it is not, and decide with evidence.</p>`},
+        {h:"Stack",stack:["statsmodels","scikit-learn","SciPy","Bootstrap","Snowflake","Python"]}
+      ] } },
+
+  { slug:"seasonality", title:"Seasonality model", org:"Sonder", role:"Data Scientist", period:"2022 to 2025",
+    tags:["Prophet","Airflow","GitHub Actions","Snowflake"],
+    thumb:`<svg viewBox="0 0 160 100" role="img" aria-label="A seasonal wave over a year"><path class="l2" d="M14 50h134"/><path class="k" d="M18 84v4M30 84v4M41 84v4M53 84v4M64 84v4M76 84v4M87 84v4M99 84v4M110 84v4M122 84v4M133 84v4M145 84v4"/><path class="a" d="M16 50C28 20 40 20 52 50S76 80 88 50s24-30 36 0 16 24 22 12"/></svg>`,
+    card:`Built and owned a weekly job that turns market data for each city into seasonality indices for the next two years. Revenue managers used the indices in their dashboard.`,
+    result:"Delivered as the seasonality indices that revenue managers used in their dashboard.",
+    detail:{ lead:"The seasonal shape of demand for each city, projected two years ahead, and delivered into the revenue team's dashboard.",
+      sections:[
+        {h:"Problem",html:`<p>Demand rises and falls through the year in a pattern that is specific to each city. Pricing and planning both need that seasonal shape, projected well into the future, as a clean signal rather than raw history.</p>`},
+        {h:"What I did",html:`<p>I built and owned the weekly job that produces the seasonality indices. It gathers short-term rental and hotel market data at city level and fits a model that projects the seasonal pattern for roughly the next two years. The output feeds the dashboard that revenue managers work from.</p>`},
+        {h:"How it works",html:`<p>The model is built on Prophet, which separates the yearly seasonal pattern from the trend. The job runs on a weekly Airflow schedule, draws its market data from Snowflake, and is deployed through GitHub Actions.</p>`},
+        {h:"Stack",stack:["Prophet","Airflow","GitHub Actions","Snowflake","Python"]}
+      ] } },
+
+  { slug:"marriott", title:"Test platform for the revenue management rebuild", org:"Marriott International", role:"Senior Software Engineer", period:"2018 to 2020",
+    tags:["Docker","docker-compose","Python","PostgreSQL","Linux"],
+    thumb:`<svg viewBox="0 0 160 100" role="img" aria-label="Three containers and a database"><rect class="k" x="22" y="22" width="60" height="16"/><rect class="k" x="22" y="42" width="60" height="16"/><rect class="k" x="22" y="62" width="60" height="16"/><g class="af"><rect x="27" y="27" width="6" height="6"/><rect x="27" y="47" width="6" height="6"/><rect x="27" y="67" width="6" height="6"/></g><path class="a" d="M86 50h12"/><ellipse class="ms" cx="122" cy="34" rx="18" ry="6"/><path class="ms" d="M104 34v32c0 3 8 6 18 6s18-3 18-6V34"/></svg>`,
+    card:`Built the Docker orchestration for the services of the rebuilt revenue management system, and the import of historical data that the team used to test those services at scale.`,
+    result:"Gave the team a repeatable way to validate the rebuilt services at scale.",
+    detail:{ lead:"The local environment and data that let the team test a rebuilt revenue management system at scale.",
+      sections:[
+        {h:"Problem",html:`<p>The operations-research services of the revenue management system were being rebuilt. To trust the rebuild, the team needed to run the services together and to test them against realistic volumes of data, repeatably.</p>`},
+        {h:"What I did",html:`<p>I built the Docker orchestration that brings the services and their database up together as one environment. I also built the import of historical data into that environment, so the services could be exercised and their inputs and outputs validated at scale.</p>`},
+        {h:"How it works",html:`<p>The services run as containers coordinated with docker-compose, over a PostgreSQL database, on Linux. The data import loads historical records into the database in the shape the services expect.</p>`},
+        {h:"Stack",stack:["Docker","docker-compose","Python","PostgreSQL","Linux"]}
+      ] } },
+
+  { slug:"severstal", title:"Steel defect segmentation", org:"Personal", role:"Computer vision", period:"2019",
+    tags:["PyTorch","UNet","Knowledge distillation"],
+    link:{label:"github.com/pukkinming/kaggle_severstal",href:"https://github.com/pukkinming/kaggle_severstal"},
+    thumb:`<svg viewBox="0 0 160 100" role="img" aria-label="A steel strip with marked defects"><rect class="k" x="12" y="30" width="136" height="40"/><ellipse class="af" opacity=".55" cx="44" cy="48" rx="10" ry="6"/><ellipse class="m" cx="104" cy="56" rx="14" ry="5"/><ellipse class="af" opacity=".55" cx="78" cy="40" rx="5" ry="3"/><rect class="ms dash" x="86" y="47" width="36" height="18"/></svg>`,
+    card:`A study of the Kaggle Severstal competition, where I finished in the top 1%. The code compares UNet variants, rebuilds a top solution to a Dice score of 0.906, and compresses the model with knowledge distillation for faster inference.`,
+    result:"Top 1% of the competition. A reproduced top solution reached a 0.906 Dice score.",
+    detail:{ lead:"Pixel-level detection of four steel defect types, taken from a competition baseline to a reproduced top solution and a compressed model.",
+      sections:[
+        {h:"Problem",html:`<p>The Severstal competition asks you to find and outline four kinds of defect in steel strip images of 256 by 1600 pixels. Each image may hold zero, one or several defect types, so it is a multi-label segmentation task, scored by the Dice coefficient. The data is hard: heavy class imbalance and large blank areas.</p>`},
+        {h:"What I built",html:`<ul><li><strong>A baseline framework</strong> that compares segmentation architectures such as UNet, UNet++, FPN and DeepLabV3+ across several encoder backbones, with five-fold stratified cross-validation, out-of-fold predictions and test-time augmentation.</li><li><strong>A reproduction of a top solution</strong> with an SE-ResNeXt50 backbone, attention and hyper-columns, smart cropping that avoids blank areas, pseudo-labelling and a combined BCE and Lovasz loss. The best ensemble reached a Dice score of 0.906.</li><li><strong>Knowledge distillation</strong> that trains a small MobileNetV2 student from a UNet teacher ensemble, for 2 to 4 times faster inference at 95 to 98 percent of the teacher's score.</li></ul>`},
+        {h:"Engineering",html:`<p>A pre-cropped data mode cut CPU memory use by about 60 percent and sped up data loading by about 35 percent, with no loss of accuracy because the crops are identical.</p>`},
+        {h:"Stack",stack:["PyTorch","segmentation-models-pytorch","UNet","SE-ResNeXt","MobileNetV2"]}
+      ] } },
+
+  { slug:"eeg", title:"Emotion recognition from brain signals", org:"University of Texas at Arlington", role:"Ph.D. research", period:"Published 2019",
+    tags:["Sparse group lasso","ADMM","EEG","MATLAB"],
+    link:{label:"Google Scholar profile",href:"https://scholar.google.com/citations?user=edsMgDYAAAAJ&hl=en"},
+    thumb:`<svg viewBox="0 0 160 100" role="img" aria-label="A head with EEG electrodes, three selected"><circle class="k" cx="80" cy="54" r="36"/><path class="k" d="M74 19l6-8 6 8"/><g class="lf"><circle cx="80" cy="30" r="3.5"/><circle cx="94" cy="32" r="3.5"/><circle cx="56" cy="46" r="3.5"/><circle cx="72" cy="46" r="3.5"/><circle cx="88" cy="46" r="3.5"/><circle cx="80" cy="60" r="3.5"/><circle cx="100" cy="62" r="3.5"/><circle cx="70" cy="76" r="3.5"/><circle cx="90" cy="76" r="3.5"/></g><g class="m"><circle cx="66" cy="32" r="4.5"/><circle cx="104" cy="46" r="4.5"/><circle cx="60" cy="62" r="4.5"/></g></svg>`,
+    card:`First author of a study that recognises neutral, happy and angry states from EEG recordings of 41 participants. A sparse group lasso, solved with a fast ADMM algorithm, picks a small share of 10,800 features while keeping the model interpretable.`,
+    result:"Published in IEEE Transactions on Affective Computing.",
+    detail:{ lead:"A sparse, interpretable model that reads emotional state from brain signals, and names the channels and features that carry the signal.",
+      sections:[
+        {h:"Problem",html:`<p>Recognising emotion from an electroencephalogram, a recording of the brain's electrical activity, is hard because each recording produces a very large number of features from only a modest number of participants. A good model has to pick the few features that matter, and it should be interpretable, so it tells you where in the brain the signal lives.</p>`},
+        {h:"The approach",html:`<p>From 41 participants, recorded over 32 electrodes while they watched video clips, I extracted seven groups of features per channel and time window, which gives 10,800 features in total. A personalised standardisation step then puts each participant's features on a common scale. A sparse group lasso selects features at both the group level and the individual level at once, so it keeps only a small, meaningful subset.</p>`},
+        {h:"The algorithm",html:`<p>I solved the sparse group lasso with an alternating direction method of multipliers, ADMM, built to a closed-form update so it is fast to compute. Models were validated with a double five-fold cross-validation. The method uses only a small share of the features. It also identifies which channels, feature groups and time windows separate one emotion from another.</p>`},
+        {h:"Result",html:`<p>Published as first author in IEEE Transactions on Affective Computing, 2019.</p>`},
+        {h:"Stack",stack:["Sparse group lasso","ADMM","EEG","EEGLAB","MATLAB"]}
+      ] } },
+
+  { slug:"chla", title:"Medication workflow at Children's Hospital Los Angeles", org:"University of Southern California", role:"M.S. project", period:"2013",
+    tags:["Lean Six Sigma","Process analysis","Time study"],
+    thumb:`<svg viewBox="0 0 160 100" role="img" aria-label="A process flow with one slow step"><rect class="k" x="12" y="42" width="26" height="20"/><rect class="k" x="50" y="42" width="26" height="20"/><rect class="ms" x="88" y="42" width="26" height="20"/><rect class="k" x="126" y="42" width="26" height="20"/><path class="a" d="M40 52h8M78 52h8M116 52h8"/><circle class="ms" cx="101" cy="24" r="8"/><path class="ms" d="M101 19v5l4 3"/></svg>`,
+    card:`A Lean Six Sigma study of the just-in-time medication process at a floor pharmacy. We observed the work in the nursing units for full shifts, measured where the time went, traced the causes of missing medications, and gave the pharmacy a set of recommendations.`,
+    detail:{ lead:"An operations study of a hospital pharmacy's medication flow, done during my M.S. in Operations Research.",
+      sections:[
+        {h:"Problem",html:`<p>A floor pharmacy runs a just-in-time medication process: label the prescription, fill it, and deliver it to the nurse. The process suffered from missing medications, interruptions during the work, and inconsistent ways of working between the technicians.</p>`},
+        {h:"What we did",html:`<p>Working as a two-person student team with a faculty instructor, we followed a Lean Six Sigma approach. We defined the goal as a standard delivery workflow, measured the real work through full-shift observations across several nursing units, and broke down where the time actually went. We then traced the causes behind missing medications and gave the pharmacy a set of recommendations, including a clearer way to request a genuinely missing medication and a review of how the delivery carts were used.</p>`},
+        {h:"Stack",stack:["Lean Six Sigma","DMAIC","Process analysis","Time study"]}
+      ] } }
+];
+
+const live=P.filter(function(p){return !p.draft});
+const openable=live.filter(function(p){return p.detail && !p.detail.pending});
+const slugs=new Set(openable.map(function(p){return p.slug}));
+const bySlug=Object.fromEntries(P.map(function(p){return [p.slug,p]}));
+const ARR='<svg class="arr" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M17 7H8M17 7v9"/></svg>';
+function card(p){
+  var hasDetail=p.detail && !p.detail.pending;
+  var open=hasDetail?'<a class="card" href="#'+p.slug+'">':'<div class="card static">';
+  var close=hasDetail?'</a>':'</div>';
+  var arrow=hasDetail?' '+ARR:'';
+  return open
+    +'<div class="per">'+p.period+'</div>'
+    +'<div><div class="tt">'+p.title+' &middot; '+p.org+arrow+'</div>'
+    +'<p>'+p.card+'</p>'
+    +'<ul class="pills">'+p.tags.slice(0,7).map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul></div>'+close;
+}
+function detail(p){
+  const d=p.detail; let body;
+  if(d.pending){ body='<div class="d-sec"><p>'+d.pending+'</p></div>'; }
+  else{
+    const out=p.result?'<div class="d-out"><span>Outcome</span>'+p.result+'</div>':'';
+    const secs=d.sections.map(function(s){
+      if(s.stack) return '<div class="d-sec"><h2>'+s.h+'</h2><ul class="pills">'+s.stack.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul></div>';
+      return '<div class="d-sec"><h2>'+s.h+'</h2>'+s.html+'</div>';
+    }).join('');
+    body=out+secs;
+  }
+  const link=p.link?'<a class="d-link" href="'+p.link.href+'">'+p.link.label+' '+ARR+'</a>':'';
+  const lead=d.lead?'<p class="d-lead">'+d.lead+'</p>':'';
+  return '<a class="back" href="#projects">&larr; Projects</a>'
+    +'<h1>'+p.title+'</h1>'
+    +'<div class="d-meta">'+p.org+' &middot; '+p.role+' &middot; '+p.period+'</div>'
+    +lead+link+body;
+}
+const home=document.getElementById("home"), view=document.getElementById("view");
+document.getElementById("rows").innerHTML=live.map(card).join("");
+function route(){
+  const h=location.hash.slice(1);
+  if(slugs.has(h)){ view.innerHTML=detail(bySlug[h]); home.hidden=true; view.hidden=false; window.scrollTo(0,0); return; }
+  view.hidden=true; home.hidden=false;
+  if(h){ const el=document.getElementById(h); if(el) el.scrollIntoView(); } else window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+route();
+// scrollspy for the left nav
+const navlinks=[].slice.call(document.querySelectorAll("#nav a"));
+const map={}; navlinks.forEach(function(a){ map[a.getAttribute("href").slice(1)]=a; });
+if("IntersectionObserver" in window){
+  const obs=new IntersectionObserver(function(es){
+    es.forEach(function(en){ if(en.isIntersecting){ navlinks.forEach(function(a){a.classList.remove("active")}); const a=map[en.target.id]; if(a)a.classList.add("active"); } });
+  },{rootMargin:"-40% 0px -55% 0px"});
+  ["about","projects","opensource","research","education"].forEach(function(id){ const el=document.getElementById(id); if(el)obs.observe(el); });
+}
+// theme toggle
+const root=document.documentElement, tg=document.getElementById("tg");
+tg.addEventListener("click",function(){
+  const d=root.getAttribute("data-theme")==="dark";
+  root.setAttribute("data-theme",d?"light":"dark");
+  tg.textContent=d?"Dark mode":"Light mode";
+});
+</script>
+</body>
+</html>

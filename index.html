@@ -402,5 +402,31 @@ tg.addEventListener("click",function(){
   tg.textContent=d?"Dark mode":"Light mode";
 });
 </script>
+<script>
+(function(){
+  if(typeof gtag!=="function") return;
+  function slug(){ return location.hash.slice(1); }
+  function viewOpen(){ var v=document.getElementById("view"); return v && !v.hidden; }
+  function title(){ var h=document.querySelector("#view h1"); return h?h.textContent:slug(); }
+  function trackProject(){
+    if(!viewOpen()) return;
+    var s=slug();
+    gtag("event","page_view",{page_title:title()+" \u2014 Frank Puk",page_location:location.href});
+    gtag("event","project_view",{project:s,project_title:title()});
+  }
+  window.addEventListener("hashchange",function(){ setTimeout(trackProject,0); });
+  setTimeout(trackProject,0);
+  document.addEventListener("click",function(e){
+    var a=e.target && e.target.closest ? e.target.closest("a") : null;
+    if(!a) return;
+    var label=(a.getAttribute("aria-label")||"").toLowerCase();
+    if(label==="linkedin"){ gtag("event","contact_click",{method:"linkedin"}); return; }
+    if(label==="github"){ gtag("event","profile_click",{network:"github"}); return; }
+    if(label==="kaggle"){ gtag("event","profile_click",{network:"kaggle"}); return; }
+    if(label==="google scholar"){ gtag("event","profile_click",{network:"scholar"}); return; }
+    if(a.classList && a.classList.contains("d-link")){ gtag("event","project_link_click",{project:slug(),url:a.href}); return; }
+  },true);
+})();
+</script>
 </body>
 </html>
